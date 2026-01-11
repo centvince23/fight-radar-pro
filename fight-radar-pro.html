@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fight Radar Pro | Data-Driven Combat Analytics</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ===== VARIABLES & RESET ===== */
+        :root {
+            --primary: #dc2626;  /* Fight red */
+            --primary-dark: #991b1b;
+            --secondary: #1e293b;  /* Dark navy */
+            --accent: #f59e0b;  /* Gold */
+            --light: #f8fafc;
+            --dark: #0f172a;
+            --gray: #64748b;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --card-bg: #ffffff;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            color: #334155;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        /* ===== LAYOUT ===== */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ===== HEADER ===== */
+        .main-header {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-icon {
+            color: var(--primary);
+            font-size: 2.2em;
+            animation: pulse 2s infinite;
+        }
+
+        .logo-text {
+            font-size: 1.8em;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            font-size: 0.9em;
+            color: var(--gray);
+            margin-top: -4px;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+            box-shadow: 0 4px 12px rgba(220, 38, 38, 0.25);
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background: rgba(220, 38, 38, 0.05);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 16px;
+            border-radius: 50px;
+            background: #f8fafc;
+            cursor: pointer;
+        }
+
+        .user-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* ===== NAVIGATION ===== */
+        .main-nav {
+            padding: 15px 0;
+        }
+
+        .nav-tabs {
+            display: flex;
+            gap: 2px;
+            background: #f1f5f9;
+            border-radius: 10px;
+            padding: 4px;
+            width: fit-content;
+        }
+
+        .nav-tab {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            color: var(--gray);
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+            background: transparent;
+            font-size: 0.95em;
+        }
+
+        .nav-tab.active {
+            background: white;
+            color: var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .nav-tab:hover:not(.active) {
+            color: var(--primary);
+            background: rgba(255, 255, 255, 0.5);
+        }
+
+        /* ===== HERO SECTION ===== */
+        .hero-section {
+            padding: 60px 0 40px;
+        }
+
+        .hero-content {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero-title {
+            font-size: 3.2em;
+            font-weight: 800;
+            color: var(--dark);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2em;
+            color: var(--gray);
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .highlight {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        /* ===== STATS BAR ===== */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.95em;
+        }
+
+        /* ===== MAIN CONTENT ===== */
+        .main-content {
+            padding: 40px 0 80px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .section-title {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .section-subtitle {
+            color: var(--gray);
+            margin-top: 8px;
+        }
+
+        .section-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        /* ===== MATCHUP TABLE ===== */
+        .matchup-table-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+        }
+
+        .matchup-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .matchup-table thead {
+            background: linear-gradient(90deg, var(--primary), var(--primary-dark));
+        }
+
+        .matchup-table th {
+            padding: 18px 20px;
+            color: white;
+            font-weight: 600;
+            text-align: left;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .matchup-table tbody tr {
+            border-bottom: 1px solid #f1f5f9;
+            transition: background 0.3s;
+        }
+
+        .matchup-table tbody tr:hover {
+            background: #f8fafc;
+        }
+
+        .matchup-table td {
+            padding: 20px;
+            vertical-align: middle;
+        }
+
+        /* ===== FIGHTER CELLS ===== */
+        .fighter-cell {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .fighter-avatar {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--primary);
+            font-size: 1.2em;
+        }
+
+        .fighter-info {
+            flex: 1;
+        }
+
+        .fighter-name {
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 4px;
+        }
+
+        .fighter-record {
+            font-size: 0.9em;
+            color: var(--gray);
+        }
+
+        .vs-cell {
+            text-align: center;
+            color: var(--primary);
+            font-weight: 800;
+            font-size: 1.2em;
+        }
+
+        /* ===== RADAR EDGE ===== */
+        .radar-edge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            font-size: 0.9em;
+        }
+
+        .radar-edge.positive {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .radar-edge.negative {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .radar-edge.neutral {
+            background: rgba(245, 158, 11, 0.1);
+            color: var(--warning);
+        }
+
+        /* ===== ACTION BUTTONS ===== */
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85em;
+            border-radius: 6px;
+        }
+
+        .btn-compare {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-details {
+            background: #f1f5f9;
+            color: var(--dark);
+        }
+
+        /* ===== RADAR VISUALIZATION ===== */
+        .radar-preview {
+            padding: 30px;
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .radar-title {
+            text-align: center;
+            font-size: 2em;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 30px;
+        }
+
+        .radar-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .radar-chart {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+        }
+
+        .chart-placeholder {
+            height: 300px;
+            background: linear-gradient(45deg, #f1f5f9 25%, transparent 25%), 
+                        linear-gradient(-45deg, #f1f5f9 25%, transparent 25%),
+                        linear-gradient(45deg, transparent 75%, #f1f5f9 75%),
+                        linear-gradient(-45deg, transparent 75%, #f1f5f9 75%);
+            background-size: 20px 20px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--gray);
+            font-weight: 600;
+        }
+
+        /* ===== FEATURES SECTION ===== */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin: 60px 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .feature-icon {
+            font-size: 2.5em;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+
+        .feature-title {
+            font-size: 1.3em;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .feature-description {
+            color: var(--gray);
+            line-height: 1.6;
+        }
+
+        /* ===== FOOTER ===== */
+        .main-footer {
+            background: var(--dark);
+            color: white;
+            padding: 60px 0 30px;
+            margin-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-logo {
+            font-size: 1.8em;
+            font-weight: 800;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-description {
+            color: #94a3b8;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .footer-links h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.1em;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #94a3b8;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: white;
+        }
+
+        .footer-bottom {
+            padding-top: 30px;
+            border-top: 1px solid #334155;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 0.9em;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1200px) {
+            .radar-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .features-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .stats-bar {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+            
+            .hero-title {
+                font-size: 2.5em;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-bar {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER -->
+    <header class="main-header">
+        <div class="container">
+            <div class="header-top">
+                <a href="#" class="logo">
+                    <div class="logo-icon">🥊</div>
+                    <div>
+                        <div class="logo-text">FIGHT RADAR</div>
+                        <div class="tagline">Data-Driven Combat Analytics</div>
+                    </div>
+                </a>
+                
+                <div class="header-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-sign-in-alt"></i>
+                        Sign In
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Get Pro Access
+                    </button>
+                    <div class="user-profile">
+                        <div class="user-avatar">JD</div>
+                        <div>
+                            <div style="font-weight: 600;">John Doe</div>
+                            <div style="font-size: 0.8em; color: var(--gray);">Pro Member</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <nav class="main-nav">
+                <div class="nav-tabs">
+                    <button class="nav-tab active">All Sports</button>
+                    <button class="nav-tab">MMA</button>
+                    <button class="nav-tab">Boxing</button>
+                    <button class="nav-tab">Kickboxing</button>
+                    <button class="nav-tab">Jiu-Jitsu</button>
+                    <button class="nav-tab">Muay Thai</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">
+                    Predict Fights with <span class="highlight">AI-Powered Analytics</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Advanced statistical analysis, fighter comparisons, and predictive algorithms 
+                    to give you the edge in fight prediction. Used by professional analysts, 
+                    bettors, and fight enthusiasts worldwide.
+                </p>
+                
+                <div class="stats-bar">
+                    <div class="stat-card">
+                        <div class="stat-number">12,847</div>
+                        <div class="stat-label">Fights Analyzed</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">94.2%</div>
+                        <div class="stat-label">Prediction Accuracy</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">2,413</div>
+                        <div class="stat-label">Active Fighters</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">48</div>
+                        <div class="stat-label">Champions Tracked</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2 class="section-title">Upcoming Matchups</h2>
+                    <p class="section-subtitle">AI-powered predictions and detailed fighter analytics</p>
+                </div>
+                <div class="section-actions">
+                    <button class="btn btn-outline">
+                        <i class="fas fa-filter"></i>
+                        Filter
+                    </button>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-bell"></i>
+                        Set Alerts
+                    </button>
+                </div>
+            </div>
+
+            <!-- MATCHUP TABLE -->
+            <div class="matchup-table-container">
+                <div class="table-responsive">
+                    <table class="matchup-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Event</th>
+                                <th>Sport</th>
+                                <th>Fighter A</th>
+                                <th>VS</th>
+                                <th>Fighter B</th>
+                                <th>Radar Edge</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- UFC 310 -->
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 600;">Mar 15, 2025</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">Saturday • 10 PM EST</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600;">UFC 310</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">T-Mobile Arena, Las Vegas</div>
+                                </td>
+                                <td>
+                                    <span style="display: inline-block; padding: 6px 12px; background: #fee2e2; color: var(--primary); border-radius: 20px; font-weight: 600; font-size: 0.85em;">
+                                        MMA
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #dc2626, #f59e0b); color: white;">AP</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Alex Pereira</div>
+                                            <div class="fighter-record">11-2-0 • 34 years • 6'4"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="vs-cell">VS</td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #1e293b, #475569); color: white;">JH</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Jamahal Hill</div>
+                                            <div class="fighter-record">12-1-0 • 32 years • 6'4"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="radar-edge positive">
+                                        <i class="fas fa-chevron-up"></i>
+                                        +14%
+                                    </div>
+                                    <div style="font-size: 0.85em; color: var(--gray); margin-top: 4px;">Pereira favored</div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-compare">
+                                            <i class="fas fa-chart-bar"></i>
+                                            Compare
+                                        </button>
+                                        <button class="btn btn-sm btn-details">
+                                            <i class="fas fa-eye"></i>
+                                            Details
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- UFC 311 -->
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 600;">Apr 20, 2025</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">Saturday • 10 PM EST</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600;">UFC 311</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">Madison Square Garden, NY</div>
+                                </td>
+                                <td>
+                                    <span style="display: inline-block; padding: 6px 12px; background: #fee2e2; color: var(--primary); border-radius: 20px; font-weight: 600; font-size: 0.85em;">
+                                        MMA
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #0ea5e9, #0369a1); color: white;">IM</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Islam Makhachev</div>
+                                            <div class="fighter-record">26-1-0 • 32 years • 5'10"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="vs-cell">VS</td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #7c3aed, #4c1d95); color: white;">AT</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Arman Tsarukyan</div>
+                                            <div class="fighter-record">22-3-0 • 27 years • 5'7"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="radar-edge positive">
+                                        <i class="fas fa-chevron-up"></i>
+                                        +4%
+                                    </div>
+                                    <div style="font-size: 0.85em; color: var(--gray); margin-top: 4px;">Makhachev favored</div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-compare">
+                                            <i class="fas fa-chart-bar"></i>
+                                            Compare
+                                        </button>
+                                        <button class="btn btn-sm btn-details">
+                                            <i class="fas fa-eye"></i>
+                                            Details
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Fury vs Usyk -->
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 600;">May 18, 2025</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">Sunday • 9 PM EST</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600;">Fury vs Usyk III</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">Wembley Stadium, London</div>
+                                </td>
+                                <td>
+                                    <span style="display: inline-block; padding: 6px 12px; background: #dbeafe; color: #1d4ed8; border-radius: 20px; font-weight: 600; font-size: 0.85em;">
+                                        Boxing
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #f59e0b, #d97706); color: white;">TF</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Tyson Fury</div>
+                                            <div class="fighter-record">34-1-1 • 36 years • 6'9"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="vs-cell">VS</td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #10b981, #047857); color: white;">OU</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Oleksandr Usyk</div>
+                                            <div class="fighter-record">22-0-0 • 37 years • 6'3"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="radar-edge neutral">
+                                        <i class="fas fa-equals"></i>
+                                        Even
+                                    </div>
+                                    <div style="font-size: 0.85em; color: var(--gray); margin-top: 4px;">Too close to call</div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-compare">
+                                            <i class="fas fa-chart-bar"></i>
+                                            Compare
+                                        </button>
+                                        <button class="btn btn-sm btn-details">
+                                            <i class="fas fa-eye"></i>
+                                            Details
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <!-- Additional fight -->
+                            <tr>
+                                <td>
+                                    <div style="font-weight: 600;">Jun 8, 2025</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">Saturday • 8 PM EST</div>
+                                </td>
+                                <td>
+                                    <div style="font-weight: 600;">ONE: Battle of Legends</div>
+                                    <div style="font-size: 0.85em; color: var(--gray);">Singapore Indoor Stadium</div>
+                                </td>
+                                <td>
+                                    <span style="display: inline-block; padding: 6px 12px; background: #fef3c7; color: #d97706; border-radius: 20px; font-weight: 600; font-size: 0.85em;">
+                                        Muay Thai
+                                    </span>
+                                </td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); color: white;">RB</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Rodtang Jitmuangnon</div>
+                                            <div class="fighter-record">271-42-10 • 26 years • 5'6"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="vs-cell">VS</td>
+                                <td>
+                                    <div class="fighter-cell">
+                                        <div class="fighter-avatar" style="background: linear-gradient(135deg, #ec4899, #be185d); color: white;">SD</div>
+                                        <div class="fighter-info">
+                                            <div class="fighter-name">Superlek Kiatmoo9</div>
+                                            <div class="fighter-record">136-29-4 • 27 years • 5'8"</div>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="radar-edge negative">
+                                        <i class="fas fa-chevron-down"></i>
+                                        -3%
+                                    </div>
+                                    <div style="font-size: 0.85em; color: var(--gray); margin-top: 4px;">Superlek favored</div>
+                                </td>
+                                <td>
+                                    <div class="action-buttons">
+                                        <button class="btn btn-sm btn-compare">
+                                            <i class="fas fa-chart-bar"></i>
+                                            Compare
+                                        </button>
+                                        <button class="btn btn-sm btn-details">
+                                            <i class="fas fa-eye"></i>
+                                            Details
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- RADAR VISUALIZATION PREVIEW -->
+            <div class="radar-preview">
+                <h3 class="radar-title">Radar Comparison: Pereira vs Hill</h3>
+                <div class="radar-grid">
+                    <div class="radar-chart">
+                        <div class="chart-placeholder">
+                            <div style="text-align: center;">
+                                <i class="fas fa-radar" style="font-size: 3em; margin-bottom: 20px; color: var(--primary);"></i>
+                                <div>Interactive Radar Chart</div>
+                                <div style="font-size: 0.9em; margin-top: 10px;">Striking • Grappling • Endurance • Power • Defense</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="radar-chart">
+                        <h4 style="margin-bottom: 20px; color: var(--dark);">Key Metrics Comparison</h4>
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Striking Accuracy</span>
+                                <span style="font-weight: 600;">58% vs 42%</span>
+                            </div>
+                            <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 58%; height: 100%; background: var(--primary);"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Takedown Defense</span>
+                                <span style="font-weight: 600;">72% vs 85%</span>
+                            </div>
+                            <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 72%; height: 100%; background: var(--primary);"></div>
+                            </div>
+                        </div>
+                        <div style="margin-bottom: 25px;">
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Power Strikes</span>
+                                <span style="font-weight: 600;">4.8 vs 3.2</span>
+                            </div>
+                            <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 80%; height: 100%; background: var(--primary);"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                                <span>Stamina</span>
+                                <span style="font-weight: 600;">7.5 vs 8.2</span>
+                            </div>
+                            <div style="height: 8px; background: #e2e8f0; border-radius: 4px; overflow: hidden;">
+                                <div style="width: 75%; height: 100%; background: var(--primary);"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FEATURES -->
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3 class="feature-title">AI Prediction Engine</h3>
+                    <p class="feature-description">
+                        Advanced machine learning algorithms analyze thousands of data points 
+                        to predict fight outcomes with 94%+ accuracy.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-chart-radar"></i>
+                    </div>
+                    <h3 class="feature-title">Radar Visualization</h3>
+                    <p class="feature-description">
+                        Interactive radar charts for fighter comparisons across multiple 
+                        attributes including striking, grappling, and endurance.
+                    </p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-database"></i>
+                    </div>
+                    <h3 class="feature-title">Comprehensive Database</h3>
+                    <p class="feature-description">
+                        Access to over 12,000 fight records, 2,400+ active fighters, 
+                        and real-time statistics updated daily.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="main-footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="footer-logo">FIGHT RADAR</div>
+                    <p class="footer-description">
+                        The world's most advanced fight analytics platform. 
+                        Providing data-driven insights for professionals and enthusiasts.
+                    </p>
+                    <button class="btn btn-primary">
+                        <i class="fas fa-rocket"></i>
+                        Start Free Trial
+                    </button>
+                </div>
+                <div class="footer-links">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">Matchups</a></li>
+                        <li><a href="#">Fighters</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Radar Tools</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Sports</h4>
+                    <ul>
+                        <li><a href="#">MMA</a></li>
+                        <li><a href="#">Boxing</a></li>
+                        <li><a href="#">Kickboxing</a></li>
+                        <li><a href="#">Muay Thai</a></li>
+                        <li><a href="#">Jiu-Jitsu</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Company</h4>
+                    <ul>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="#">Press</a></li>
+                        <li><a href="#">Contact</a></li>
+                        <li><a href="#">API</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Fight Radar Pro. All rights reserved. Data provided by official athletic commissions.</p>
+                <p style="margin-top: 10px; font-size: 0.85em;">
+                    <a href="#" style="color: #94a3b8; margin: 0 10px;">Privacy Policy</a> • 
+                    <a href="#" style="color: #94a3b8; margin: 0 10px;">Terms of Service</a> • 
+                    <a href="#" style="color: #94a3b8; margin: 0 10px;">Cookie Policy</a>
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ====================
+        // INTERACTIVE FEATURES
+        // ====================
+        
+        // Tab Navigation
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                
+                // Here you would typically load content for the selected sport
+                console.log(`Loading content for: ${this.textContent}`);
+            });
+        });
+        
+        // Compare Button Functionality
+        document.querySelectorAll('.btn-compare').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const row = this.closest('tr');
+                const fighterA = row.querySelector('.fighter-cell:first-child .fighter-name').textContent;
+                const fighterB = row.querySelector('.fighter-cell:last-child .fighter-name').textContent;
+                
+                alert(`Opening comparison between ${fighterA} and ${fighterB}`);
+                // In production, this would open a comparison modal
+            });
+        });
+        
+        // Details Button Functionality
+        document.querySelectorAll('.btn-details').forEach(button => {
+            button.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const row = this.closest('tr');
+                const fighterA = row.querySelector('.fighter-cell:first-child .fighter-name').textContent;
+                const fighterB = row.querySelector('.fighter-cell:last-child .fighter-name').textContent;
+                
+                // Simulate loading fighter details
+                const button = this;
+                const originalText = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Loading...';
+                button.disabled = true;
+                
+                setTimeout(() => {
+                    alert(`Loading detailed analysis for ${fighterA} vs ${fighterB}`);
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                }, 1000);
+            });
+        });
+        
+        // Fighter Avatar Click
+        document.querySelectorAll('.fighter-avatar').forEach(avatar => {
+            avatar.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const fighterName = this.closest('.fighter-cell').querySelector('.fighter-name').textContent;
+                alert(`Viewing profile for ${fighterName}`);
+            });
+        });
+        
+        // Update Time
+        function updateTime() {
+            const now = new Date();
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            };
+            // You could display this somewhere on the page
+        }
+        
+        // Initialize
+        updateTime();
+        setInterval(updateTime, 60000); // Update every minute
+        
+        // Add animation to stat cards on scroll
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeIn 0.6s ease forwards';
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all stat cards and feature cards
+        document.querySelectorAll('.stat-card, .feature-card').forEach(card => {
+            card.style.opacity = '0';
+            observer.observe(card);
+        });
+        
+        // Pro Access Button
+        document.querySelector('.btn-primary').addEventListener('click', function() {
+            // In production, this would open a subscription modal
+            alert('🚀 Upgrade to Fight Radar Pro!\n\nFeatures:\n• Advanced AI Predictions\n• Full Radar Analytics\n• Historical Data Access\n• Priority Support');
+        });
+    </script>
+</body>
+</html>
